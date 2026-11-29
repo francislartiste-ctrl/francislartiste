@@ -1372,6 +1372,7 @@ setLang(lang);
   function slug(t){return t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');}
   function ouvrir(){
     var h=decodeURIComponent(location.hash||'');
+    if(h.indexOf('#calendrier')===0||h.indexOf('#avent')===0){ showPage('podcast'); setTimeout(function(){ var c=document.getElementById('adv'); if(c) c.scrollIntoView({behavior:'smooth',block:'start'}); },350); return; }
     if(h.indexOf('#paroles')!==0) return;
     showPage('paroles');
     var pp=h.split('/'), s=pp[pp.length-1], alb=pp.length>2?pp[1]:null; if(!s||pp.length<2) return;
