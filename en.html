@@ -692,8 +692,8 @@ body.light .livre-text{color:#333}
       <div class="alaune-main">
       <div class="alaune-head">
         <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-        <span class="alaune-tag" data-fr="À la une · Novembre" data-en="Featured · November" data-cn="本月精选 · 十一月">Featured · November</span>
-        <span class="alaune-sub" data-fr="Les nouveautés du mois — le son continue même écran éteint." data-en="This month's new tracks — keeps playing even with the screen off." data-cn="本月新曲 — 息屏也能继续播放。">This month's new tracks — keeps playing even with the screen off.</span>
+        <span class="alaune-tag" data-fr="À la une · Décembre" data-en="Featured · December" data-cn="本月精选 · 十二月">Featured · December</span>
+        <span class="alaune-sub" data-fr="Les nouveautés de décembre, dont Ma chanson de Noël — le son continue même écran éteint." data-en="December's new tracks, including Ma chanson de Noël — keeps playing even with the screen off." data-cn="十二月新曲，包括《Ma chanson de Noël》— 息屏也能继续播放。">December's new tracks, including Ma chanson de Noël — keeps playing even with the screen off.</span>
       </div>
       <div class="aplayer">
         <button id="ap-toggle" class="ap-play" onclick="apToggle()" aria-label="Lecture / Pause"><img class="ap-play-img" src="Play-radio.jpg" alt=""/><span id="ap-glyph" class="ap-glyph"></span></button>
@@ -707,32 +707,41 @@ body.light .livre-text{color:#333}
       <ol class="ap-list" id="ap-list"></ol>
       </div>
       <aside class="alaune-news">
-        <div class="news-tag" data-fr="News · Novembre" data-en="News · November" data-cn="新闻 · 十一月">News · November</div>
+        <div class="news-tag" data-fr="News · Décembre" data-en="News · December" data-cn="新闻 · 十二月">News · December</div>
+
+        <a class="news-item" style="margin-bottom:1.1rem" href="#alaune" onclick="apSelect(0);document.getElementById('alaune').scrollIntoView({behavior:'smooth'});return false;">
+          <img class="news-cover" src="Play-radio.jpg" alt="Ma chanson de Noël — à écouter"/>
+          <div>
+            <div class="news-kicker" data-fr="Nouvelle chanson · En avant-première" data-en="New song · Premiere" data-cn="新歌 · 抢先听">New song · Premiere</div>
+            <div class="news-title" data-fr="Ma chanson de Noël" data-en="Ma chanson de Noël" data-cn="Ma chanson de Noël">Ma chanson de Noël</div>
+            <div class="news-sub" data-fr="À écouter ici, dans le lecteur de décembre" data-en="Listen here, in the December player" data-cn="在十二月播放器中收听">Listen here, in the December player</div>
+          </div>
+        </a>
+
+        <a class="news-item" style="margin-bottom:1.1rem" href="#calendrier">
+          <img class="news-cover" src="album-therapie.jpg" alt="Calendrier de l’Avent À bon entendeur — Thérapie"/>
+          <div>
+            <div class="news-kicker" data-fr="Calendrier de l’Avent · 1er au 26 décembre" data-en="Advent calendar · December 1–26" data-cn="降临节日历 · 12月1日至26日">Advent calendar · December 1–26</div>
+            <div class="news-title" data-fr="À bon entendeur — Thérapie" data-en="À bon entendeur — Thérapie" data-cn="À bon entendeur — Thérapie">À bon entendeur — Thérapie</div>
+            <div class="news-sub" data-fr="Une case par jour à 6 h : une chanson de l’album Thérapie expliquée" data-en="One door a day at 6 am: a song from the album Thérapie, explained" data-cn="每天早上6点开启一格：解读专辑《Thérapie》中的一首歌">One door a day at 6 am: a song from the album Thérapie, explained</div>
+          </div>
+        </a>
 
         <a class="news-item" style="margin-bottom:1.1rem" href="https://francistalistere.com" target="_blank" rel="noopener">
-          <img class="news-cover" src="couverture-tome1.jpg" alt="Le Chemin des Alchimistes — Tome 1" style="object-position:center top"/>
+          <img class="news-cover" src="couverture-tome1.jpg" style="object-position:center top" alt="Le Chemin des Alchimistes — Tome 1"/>
           <div>
-            <div class="news-kicker" data-fr="Roman · Disponible" data-en="Novel · Out now" data-cn="小说 · 现已发行">Novel · Out now</div>
+            <div class="news-kicker" data-fr="Roman · Idée cadeau pour Noël" data-en="Novel · A Christmas gift idea" data-cn="小说 · 圣诞礼物之选">Novel · A Christmas gift idea</div>
             <div class="news-title" data-fr="Le Chemin des Alchimistes" data-en="The Path of the Alchemists" data-cn="炼金术士之路">The Path of the Alchemists</div>
             <div class="news-sub" data-fr="Tome 1, en broché et sur Kindle" data-en="Book 1, paperback and Kindle" data-cn="第一册，平装本与 Kindle 电子书">Book 1, paperback and Kindle</div>
           </div>
         </a>
 
-        <a class="news-item" style="margin-bottom:1.1rem" href="#" onclick="showPage('paroles');return false;">
-          <img class="news-cover" src="news-singles.jpg" alt="Les singles du mois"/>
+        <a class="news-item" href="#" onclick="showPage('paroles');return false;">
+          <img class="news-cover" src="news-singles.jpg" alt="Les derniers singles"/>
           <div>
             <div class="news-kicker" data-fr="Nouveaux titres" data-en="New songs" data-cn="新歌">New songs</div>
-            <div class="news-title" data-fr="Les singles du mois" data-en="This month's singles" data-cn="本月单曲">This month's singles</div>
-            <div class="news-sub" data-fr="À mon avis, Un auteur à la hauteur, La chasse au filet" data-en="À mon avis, Un auteur à la hauteur, La chasse au filet" data-cn="À mon avis, Un auteur à la hauteur, La chasse au filet">À mon avis, Un auteur à la hauteur, La chasse au filet</div>
-          </div>
-        </a>
-
-        <a class="news-item" href="https://youtu.be/e1K85_B7U-A" target="_blank" rel="noopener">
-          <img class="news-cover" src="news-chasse-au-filet.jpg" alt="La chasse au filet — clip"/>
-          <div>
-            <div class="news-kicker" data-fr="Nouveau clip" data-en="New video" data-cn="新视频">New video</div>
-            <div class="news-title" data-fr="La chasse au filet" data-en="La chasse au filet" data-cn="La chasse au filet">La chasse au filet</div>
-            <div class="news-sub" data-fr="Le clip est en ligne sur YouTube" data-en="The video is out on YouTube" data-cn="视频已在 YouTube 上线">The video is out on YouTube</div>
+            <div class="news-title" data-fr="Les derniers singles" data-en="Latest singles" data-cn="最新单曲">Latest singles</div>
+            <div class="news-sub" data-fr="À mon avis, L’auteur à la hauteur, La roue tourne, La chasse au filet" data-en="À mon avis, L’auteur à la hauteur, La roue tourne, La chasse au filet" data-cn="À mon avis, L’auteur à la hauteur, La roue tourne, La chasse au filet">À mon avis, L’auteur à la hauteur, La roue tourne, La chasse au filet</div>
           </div>
         </a>
       </aside>
@@ -1305,9 +1314,15 @@ function sendContact() {
 
 /* ── À LA UNE (lecteur audio MP3 + lecture arrière-plan via Media Session) ── */
 var AP = [
+  { t: "Ma chanson de Noël", f: "radio/Ma chanson de Noel.mp3" },
+  { t: "Demain, dès l’aube (Victor Hugo)", f: "radio/Demain des l aube.mp3" },
+  { t: "Scrupulus", f: "radio/Scrupulus.mp3" },
+  { t: "Scrupulus (version française)", f: "radio/Scrupulus version 2.mp3" },
+  { t: "L’amour propre (No wake Love)", f: "radio/L amour propre.mp3" },
   { t: "À mon avis", f: "radio/A mon avis.mp3" },
-  { t: "Un auteur à la hauteur", f: "radio/Un auteur a la hauteur.mp3" },
-  { t: "La chasse au filet", f: "radio/La chasse au filet.mp3" }
+  { t: "L’auteur à la hauteur", f: "radio/Un auteur a la hauteur.mp3" },
+  { t: "La chasse au filet", f: "radio/La chasse au filet.mp3" },
+  { t: "La roue tourne", f: "radio/La roue tourne.mp3" }
 ];
 var apAudio = new Audio(), apIdx = 0;
 apAudio.preload = 'none';
