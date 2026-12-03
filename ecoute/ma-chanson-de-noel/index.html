@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Ma chanson de Noël — FrancislArtIste (écoute)</title>
+<meta name="description" content="Écoutez « Ma chanson de Noël », chanson de FrancislArtIste, en libre écoute sur francislartiste.com."/>
+<link rel="canonical" href="https://francislartiste.com/ecoute/ma-chanson-de-noel/"/>
+<meta property="og:type" content="music.song"/>
+<meta property="og:site_name" content="FrancislArtIste"/>
+<meta property="og:title" content="Ma chanson de Noël — FrancislArtIste"/>
+<meta property="og:description" content="Écoutez « Ma chanson de Noël », chanson de FrancislArtIste, en libre écoute sur francislartiste.com."/>
+<meta property="og:url" content="https://francislartiste.com/ecoute/ma-chanson-de-noel/"/>
+<meta property="og:image" content="https://francislartiste.com/ecoute/ma-chanson-de-noel/partage.jpg"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:locale" content="fr_FR"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Ma chanson de Noël — FrancislArtIste"/>
+<meta name="twitter:description" content="Écoutez « Ma chanson de Noël », chanson de FrancislArtIste, en libre écoute sur francislartiste.com."/>
+<meta name="twitter:image" content="https://francislartiste.com/ecoute/ma-chanson-de-noel/partage.jpg"/>
+<link rel="icon" href="../../logo.png"/>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#0A0A0A;color:#eee;font-family:'Lato',system-ui,-apple-system,'Segoe UI',sans-serif;display:flex;flex-direction:column;align-items:center}
+main{width:100%;max-width:520px;padding:2rem 1.25rem 3rem;text-align:center;flex:1}
+.top{display:inline-flex;align-items:center;gap:.5rem;color:#D4AF37;text-decoration:none;font-family:Georgia,'Lora',serif;font-size:1.05rem;letter-spacing:.02em;margin-bottom:1.6rem}
+.top img{width:34px;height:auto}
+.cover{display:block;margin:0 auto 1.4rem;border:1px solid rgba(212,175,55,.55);box-shadow:0 10px 40px rgba(224,32,32,.25);object-fit:cover}
+.cover.sq{width:min(78vw,340px);aspect-ratio:1/1;border-radius:6px}
+.cover.wide{width:min(86vw,420px);aspect-ratio:3/2;border-radius:10px}
+.kick{color:#E02020;font-size:.75rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;margin:0 0 .35rem}
+h1{font-family:'Poppins','Montserrat',system-ui,sans-serif;font-size:1.9rem;line-height:1.15;margin:0;color:#fff}
+.sub{color:#aaa;margin:.35rem 0 0;font-size:1rem}
+.art{color:#D4AF37;font-family:Georgia,'Lora',serif;font-size:1.15rem;margin:.6rem 0 1.4rem}
+audio{width:100%;margin:0 0 1.4rem;color-scheme:dark}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center}
+.btn{display:inline-flex;align-items:center;gap:.45rem;border-radius:50px;padding:.7rem 1.3rem;font-weight:700;font-size:.9rem;text-decoration:none;cursor:pointer;font-family:inherit;transition:all .2s}
+.btn.red{background:#E02020;color:#fff;border:none;box-shadow:0 4px 16px rgba(224,32,32,.4)}
+.btn.red:hover{background:#ff2a2a}
+.btn.line{background:none;color:#ddd;border:1px solid #444}
+.btn.line:hover{border-color:#E02020;color:#E02020}
+.toast{position:fixed;left:50%;bottom:2rem;transform:translateX(-50%) translateY(20px);background:#111;color:#fff;border:1px solid #D4AF37;border-radius:50px;padding:.6rem 1.2rem;font-size:.85rem;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:90vw}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+footer{color:#666;font-size:.75rem;padding:1rem;text-align:center}
+footer a{color:#888;text-decoration:none}
+</style>
+</head>
+<body>
+<main>
+<a class="top" href="../../"><img src="../../logo.png" alt=""/>FrancislArtIste</a>
+<img class="cover sq" src="../../noel-ma-chanson.jpg" alt="Ma chanson de Noël — FrancislArtIste"/>
+<p class="kick">Écouter</p>
+<h1>Ma chanson de Noël</h1>
+<p class="sub"></p>
+<p class="art">FrancislArtIste</p>
+<audio controls preload="none" controlslist="nodownload" src="../../radio/Ma%20chanson%20de%20Noel.mp3"></audio>
+<div class="btns">
+  <button type="button" class="btn red" id="share"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M18 16a3 3 0 0 0-2.4 1.2l-6.7-3.4a3 3 0 0 0 0-1.6l6.7-3.4A3 3 0 1 0 15 7a3 3 0 0 0 .1.8L8.4 11.2a3 3 0 1 0 0 3.6l6.7 3.4A3 3 0 1 0 18 16z"/></svg>Partager</button>
+  <a class="btn line" href="../../">Toutes les chansons</a>
+</div>
+</main>
+<footer>© FrancislArtIste — Tous droits réservés · <a href="../../mentions-legales.html">Mentions légales</a> · <a href="../../politique-confidentialite.html">Confidentialité</a></footer>
+<div class="toast" id="toast" role="status"></div>
+<script>
+(function(){
+  document.querySelector('.sub').hidden = !document.querySelector('.sub').textContent.trim();
+  var u = 'https://francislartiste.com/ecoute/ma-chanson-de-noel/', t = 'Ma chanson de Noël — FrancislArtIste';
+  function toast(m){ var e=document.getElementById('toast'); e.textContent=m; e.classList.add('on'); clearTimeout(e._h); e._h=setTimeout(function(){e.classList.remove('on');},2600); }
+  function old(){ var a=document.createElement('textarea'); a.value=u; a.setAttribute('readonly',''); a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select(); try{document.execCommand('copy'); toast('Lien copié : collez-le où vous voulez');}catch(_){toast(u);} document.body.removeChild(a); }
+  document.getElementById('share').onclick = function(){
+    if (navigator.share) { navigator.share({title:t, url:u}).catch(function(){}); return; }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(u).then(function(){toast('Lien copié : collez-le où vous voulez');}, old); else old();
+  };
+})();
+</script>
+</body>
+</html>
