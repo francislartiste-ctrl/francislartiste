@@ -264,6 +264,12 @@ body.light .news-title{color:#111}
 .ap-list li{display:flex;align-items:center;gap:.7rem;padding:.5rem .6rem;border-radius:8px;cursor:pointer;font-size:.85rem;color:#bbb;transition:background .2s,color .2s}
 .ap-list li:hover{background:rgba(255,255,255,.05);color:#fff}
 .ap-list li.active{color:#E02020}
+.ap-t{flex:1;min-width:0}
+.ap-share{display:inline-flex;align-items:center;gap:.3rem;margin-left:auto;flex-shrink:0;background:none;border:1px solid #333;color:#999;border-radius:50px;padding:.22rem .65rem;font-size:.68rem;font-family:inherit;cursor:pointer;transition:all .2s}
+.ap-share:hover,.ap-share:focus-visible{border-color:#E02020;color:#E02020}
+.ap-toast{position:fixed;left:50%;bottom:5.5rem;transform:translateX(-50%) translateY(20px);background:#111;color:#fff;border:1px solid #D4AF37;border-radius:50px;padding:.6rem 1.2rem;font-size:.85rem;z-index:10000;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:90vw;text-align:center}
+.ap-toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+body.light .ap-share{border-color:#ccc;color:#555}
 .ap-list li::before{counter-increment:ap;content:counter(ap);font-size:.7rem;color:#555;min-width:1.2rem}
 body.light .alaune-card{background:#fff;border-color:rgba(224,32,32,.25)}
 body.light .ap-now{color:#111}
@@ -1387,11 +1393,11 @@ function sendContact() {
 
 /* ── À LA UNE (lecteur audio MP3 + lecture arrière-plan via Media Session) ── */
 var AP = [
-  { t: "Ma chanson de Noël", f: "radio/Ma chanson de Noel.mp3" },
-  { t: "Demain, dès l’aube (inspiré par Victor Hugo)", f: "radio/Demain des l aube.mp3" },
-  { t: "Scrupulus (version française)", f: "radio/Scrupulus.mp3" },
-  { t: "Scrupulus (version anglaise)", f: "radio/Scrupulus version 2.mp3" },
-  { t: "L’amour propre (No wake Love)", f: "radio/L amour propre.mp3" }
+  { t: "Ma chanson de Noël", f: "radio/Ma chanson de Noel.mp3", s: "ma-chanson-de-noel" },
+  { t: "Demain, dès l’aube (inspiré par Victor Hugo)", f: "radio/Demain des l aube.mp3", s: "demain-des-l-aube" },
+  { t: "Scrupulus (version française)", f: "radio/Scrupulus.mp3", s: "scrupulus" },
+  { t: "Scrupulus (version anglaise)", f: "radio/Scrupulus version 2.mp3", s: "scrupulus-version-anglaise" },
+  { t: "L’amour propre (No wake Love)", f: "radio/L amour propre.mp3", s: "l-amour-propre" }
 ];
 var apAudio = new Audio(), apIdx = 0;
 apAudio.preload = 'none';
@@ -1401,7 +1407,8 @@ apAudio.addEventListener('pause', function() { apIcon(false); });
 function apInit() {
   var ol = document.getElementById('ap-list');
   if (!ol) return;
-  ol.innerHTML = AP.map(function(x, i) { return '<li id="ap-li-' + i + '" onclick="apSelect(' + i + ')">' + x.t + '</li>'; }).join('');
+  var shL = {fr:'Partager', en:'Share', cn:'分享'};
+  ol.innerHTML = AP.map(function(x, i) { return '<li id="ap-li-' + i + '" onclick="apSelect(' + i + ')"><span class="ap-t">' + x.t + '</span>' + (x.s ? '<button type="button" class="ap-share" onclick="event.stopPropagation();apShare(' + i + ')" aria-label="' + (shL[lang]||shL.fr) + ' — ' + x.t.replace(/"/g,'') + '"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M18 16a3 3 0 0 0-2.4 1.2l-6.7-3.4a3 3 0 0 0 0-1.6l6.7-3.4A3 3 0 1 0 15 7a3 3 0 0 0 .1.8L8.4 11.2a3 3 0 1 0 0 3.6l6.7 3.4A3 3 0 1 0 18 16z"/></svg><span data-fr="Partager" data-en="Share" data-cn="分享">' + (shL[lang]||shL.fr) + '</span></button>' : '') + '</li>'; }).join('');
   apLoad(0, false);
 }
 function apLoad(i, play) {
@@ -1412,6 +1419,27 @@ function apLoad(i, play) {
   for (var j = 0; j < AP.length; j++) { var li = document.getElementById('ap-li-' + j); if (li) li.classList.toggle('active', j === apIdx); }
   apMedia();
   if (play) { var p = apAudio.play(); if (p && p.catch) p.catch(function(){}); }
+}
+/* Partager un titre du lecteur : ouvre le partage du téléphone, sinon copie l'adresse de sa page d'écoute */
+function apShare(i) {
+  var x = AP[i]; if (!x || !x.s) return;
+  var u = 'https://francislartiste.com/ecoute/' + x.s + '/';
+  if (navigator.share) { navigator.share({ title: x.t + ' — FrancislArtIste', url: u }).catch(function(){}); return; }
+  apCopy(u);
+}
+function apCopy(u) {
+  var ok = function() { apToast({fr:'Lien copié : collez-le où vous voulez', en:'Link copied: paste it anywhere', cn:'链接已复制'}[lang] || 'Lien copié'); };
+  if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(u).then(ok, function(){ apCopyOld(u, ok); }); }
+  else apCopyOld(u, ok);
+}
+function apCopyOld(u, ok) {
+  var ta = document.createElement('textarea'); ta.value = u; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); ok(); } catch(_) { apToast(u); } document.body.removeChild(ta);
+}
+function apToast(m) {
+  var t = document.getElementById('ap-toast');
+  if (!t) { t = document.createElement('div'); t.id = 'ap-toast'; t.className = 'ap-toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
+  t.textContent = m; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(function(){ t.classList.remove('on'); }, 2600);
 }
 function apToggle() { if (apAudio.paused) apLoad(apIdx, true); else apAudio.pause(); }
 function apNext() { apLoad(apIdx + 1, true); }
