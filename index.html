@@ -514,7 +514,7 @@ body.light .pembed{border-color:#ddd}
 .adv-card-h{color:#F6DC85;font:800 1.05rem 'Montserrat',sans-serif;margin:0 0 .7rem;text-align:center}
 .adv-card-th{position:relative;display:block;border-radius:12px;overflow:hidden;aspect-ratio:16/9;background:#000}
 .adv-card-th img{width:100%;height:100%;object-fit:cover;display:block}
-.adv-card-th::after{content:'▶';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;line-height:64px;text-align:center;border-radius:50%;background:#E02020;color:#fff;font-size:1.6rem;padding-left:4px;box-shadow:0 4px 18px rgba(0,0,0,.6)}
+.adv-card-th{pointer-events:none;cursor:default}.adv-card-th::after{content:none;display:none}
 .adv-card-t{display:block;color:#fff;font:800 1.2rem/1.25 'Montserrat',sans-serif;margin:.8rem 0 .2rem;text-align:center}
 .adv-card-s{display:block;color:#bbb;font-size:.95rem;text-align:center;margin-bottom:.9rem}
 .adv-card-b{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
